@@ -30,9 +30,16 @@ time.
 | `list_templates`, `apply_template`, `new_project` | Start from a template or a blank file |
 | `set_time`, `frame`, `frames`, `export_png` | Look at the piece at any time, as its export draws it |
 | `scene_facts` | Where every layer lands in the frame, type sizes on the frame, the camera |
-| `export_video` | Export the video to a file on this computer (`./paraplex-exports`, or `PARAPLEX_OUT_DIR`) |
+| `export` | Export to a file on this computer (`./paraplex-exports`, or `PARAPLEX_OUT_DIR`) with any of the Export section's options for that export only: image or video, format, scale, frame rate, part of the timeline, no background, one artboard or all, App Store / Keynote / PowerPoint / Google Slides presets. Large files stream in pieces, so there is no size ceiling |
+| `render_variants` | A render per row of data (rows or CSV), each column filling the layer of its name |
+| `export_video` | The video at the scene's own settings (kept from 0.2) |
+| `import_file` | Send a file from this computer into the scene, as a drop takes it: a picture or video, sound, a 3D model, Lottie, Figma frames, an SVG, a font |
 | `import_hyperframes` | Bring in a HyperFrames project from a folder or .zip on this computer: one code layer, its sound on the timeline |
-| `save_project` | Save the scene as a project in your browser |
+| `undo`, `redo` | Step back or forward, as ⌘Z does |
+| `review_sheet`, `review_artboards` | Frames across the piece as one sheet, with what runs past the frame, small or low-contrast type, and motion hitches; or the piece on 9:16, 4:5, 1:1 and 16:9 |
+| `list_projects`, `open_project`, `save_project` | Your projects in this browser and your account; open one, or save the scene as one |
+| `list_design_systems`, `apply_design_system` | Paraplex's design systems and yours; apply one in a single undo step |
+| `list_skills`, `load_skill`, `read_skill_file`, `write_skill` | The assistant's skills: read them, or write one into your library |
 
 Every edit lands in your tab as one undo step, so you can step back through
 anything the agent did.
@@ -42,8 +49,9 @@ anything the agent did.
 - The server listens on this computer only (port 47821; pass another as
   `npx paraplex-mcp 48000`).
 - Only a Paraplex page can connect, and only with the one-time code.
-- Nothing is sent anywhere else: the scene stays in your tab, and exports are
-  written where you ran the server.
+- Nothing is sent anywhere else: the scene stays in your tab, exports are
+  written where you ran the server, and a file you send in goes only to your
+  tab. An agent reaches only what you are signed in to in that tab.
 - AI used inside Paraplex is metered by your Paraplex plan as usual; the agent's
   own model is your Claude Code's.
 

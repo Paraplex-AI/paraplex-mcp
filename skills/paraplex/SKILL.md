@@ -56,15 +56,35 @@ what you changed after each step; never clear their scene without asking.
 
 After every section, look: `frames` (one picture per time), `frame` at a
 moment, `scene_facts` (where each layer lands on the frame, type sizes, the
-camera). Check frame fit (nothing the piece is about half out of frame at a
-hold), type (a caption ≥ 14 px on the frame, contrast ≥ 3:1), motion (one
-ease per move, holds long enough to read) — fix what you see, then look
-again. Work section by section for anything longer than a few seconds: plan
-the sections, block a storyboard with `build_scene`, show the person the
+camera). `review_sheet` does the checking for you: the frames as one sheet
+and the flags — anything past the frame, type under 14 px, contrast under
+3:1, motion hitches; `review_artboards` shows the piece on 9:16, 4:5, 1:1
+and 16:9. Check frame fit (nothing the piece is about half out of frame at
+a hold), type, motion (one ease per move, holds long enough to read) — fix
+what you see, then look again. `undo` takes back a step that went wrong.
+Work section by section for anything longer than a few seconds: plan the
+sections, block a storyboard with `build_scene`, show the person the
 frames, and build once they agree.
+
+## Their library
+
+- Files from this computer: `import_file` with a path (a picture, video,
+  sound, model, Lottie, Figma frames, SVG or font), optionally onto a
+  layer by id. Read the layers it says it added.
+- Their projects: `list_projects`, `open_project` (ask before leaving a
+  scene they are working on), `save_project`.
+- A brand: `list_design_systems`, `apply_design_system` by name.
+- The assistant's skills: `list_skills`, `load_skill` before a kind of
+  piece a skill covers; `write_skill` saves one to their library.
 
 ## Deliver
 
-`export_png` returns a still; `export_video` writes the file (in
-`./paraplex-exports`, where the server was started) and says where.
-`save_project` saves the scene in their browser by name.
+`export` writes the file (in `./paraplex-exports`, where the server was
+started) and says where; pass only the options the person asked for —
+`kind`, `format` (png, jpg, mp4, webm, gif, png-sequence), `scale`, `fps`,
+`inSeconds`/`outSeconds`, `background: false` for transparency, `artboard`
+(a name, or `all`), `deliver` (app-store, keynote, powerpoint,
+google-slides). Their own Export settings stay as they were; a Pro-only
+export on Free comes back with the reason, as the Export button gives it.
+`render_variants` makes a file per row of data. `export_png` returns a
+still to look at.
