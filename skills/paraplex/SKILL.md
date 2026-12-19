@@ -21,6 +21,10 @@ open — their scene, their undo — rather than an editor of its own.
    one-time code: tell the person, word for word, to open Paraplex and go to
    **Menu → Connect an agent**, then enter that port and code. A banner in
    their tab shows while you are connected; they can disconnect any time.
+   A code works once, for 10 minutes: when the tab disconnects or reloads,
+   call `connection` again for a new one. Pass on any `notice` it gives (a
+   connection was turned away). A connected tab is never replaced by
+   another; call `disconnect` only when the person asks to switch tabs.
 3. Call `scene` to see what is there before changing anything.
 
 Everything you run lands in their tab, each verb one undo step for them. Say
@@ -73,7 +77,7 @@ frames, and build once they agree.
   layer by id. Read the layers it says it added.
 - Their projects: `list_projects`, `open_project` (ask before leaving a
   scene they are working on), `save_project`.
-- A brand: `list_design_systems`, `apply_design_system` by name.
+- A brand: `list_design_systems`, `apply_design_system` by name (adds its tokens), `restyle_in_design_system` to put a template or a finished piece into it (recolors, retypes, its look).
 - The assistant's skills: `list_skills`, `load_skill` before a kind of
   piece a skill covers; `write_skill` saves one to their library.
 
@@ -81,10 +85,41 @@ frames, and build once they agree.
 
 `export` writes the file (in `./paraplex-exports`, where the server was
 started) and says where; pass only the options the person asked for —
-`kind`, `format` (png, jpg, mp4, webm, gif, png-sequence), `scale`, `fps`,
+`kind`, `format` (png, jpg, webp, mp4, webm, gif, animated-webp, png-sequence), `scale`, `fps`,
 `inSeconds`/`outSeconds`, `background: false` for transparency, `artboard`
 (a name, or `all`), `deliver` (app-store, keynote, powerpoint,
-google-slides). Their own Export settings stay as they were; a Pro-only
+google-slides, dribbble, behance, pinterest with `shape` pin or video). Their own Export settings stay as they were; a Pro-only
 export on Free comes back with the reason, as the Export button gives it.
 `render_variants` makes a file per row of data. `export_png` returns a
 still to look at.
+
+## Publishing an embed
+
+Publish only when the person asks for it: `publish_embed` puts the scene
+on the web under their account and counts against their plan. It updates
+the embed the scene already is rather than making another (or the one
+`id` names), so every page showing it gets the change with its snippet.
+`scroll` (`none` by default: it plays by itself; `section`; `page`) and
+`controls: false` shape the snippet. A plan's limit or a signed-out tab
+comes back with Paraplex's own message: tell the person what it says.
+
+It answers with `snippet` and `forAi`. Either hand them `forAi` (Markdown
+with the snippet, steps for plain HTML, React, Next.js, Webflow and Framer,
+and the scene's slots) to paste into their coding tool, or, when you are
+working in their site's code, wire `snippet` in yourself the way `forAi`
+says: add it as given, never rebuild the scene in code. `embed_code`
+gives the same for a scene already published, without publishing.
+
+## Handing the motion to code
+
+When the person wants the motion itself in their own code (an app screen
+in SwiftUI or Compose, a React component, plain CSS) rather than the piece
+on a page, call `handoff`. It writes a folder: `motion-spec.json` is the
+source of truth (each layer's box in px, its keys in ms, every easing
+named, interactions and states), `motion-tokens.json` is the easings and
+durations as Design Tokens, `snippets/` is code written from the spec, and
+`MOTION.md`, which the call also returns as `brief`, says how to read it
+all. Read the brief, then build from the spec's numbers: never estimate a
+duration or a curve it gives. What the spec lists under `beyondCss`
+(glass, light, 3D models, particles, a moving camera) stays the embed or
+the video: do not try to rebuild it.
